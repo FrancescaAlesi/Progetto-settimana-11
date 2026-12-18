@@ -19,9 +19,9 @@ export default function Preferiti() {
                 </p>
             ) : (
                 <Row xs={1} sm={2} md={3} lg={4} className="g-4">
-                    {likedContent.map((song) => (
+                    {likedContent.map((song, idx) => (
                         <Col key={song.id}>
-                            <SongCard song={song} />
+                            <SongCard song={song} queue={likedContent} index={idx} />
                         </Col>
                     ))}
                 </Row>

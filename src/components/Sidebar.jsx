@@ -24,15 +24,15 @@ export default function Sidebar() {
                 <img src="/img/Logo.png" alt="Spotify" className="sidebar-logo" />
             </Link>
 
-            <nav className="d-flex flex-column gap-2 mb-4">
-                <NavLink to="/" className="nav-link-sidebar text-decoration-none text-white-50">
-                    <FaHouseChimney /> Home
+            <nav className="d-flex flex-column gap-3 mb-4">
+                <NavLink to="/" className="nav-link-sidebar text-decoration-none text-white-50 fs-5 d-flex align-items-center gap-2">
+                    <FaHouseChimney /> <span>Home</span>
                 </NavLink>
                 
-                <NavLink to="/preferiti" className="nav-link-sidebar text-decoration-none text-white-50">
+                <NavLink to="/preferiti" className="nav-link-sidebar text-decoration-none text-white-50 fs-5 d-flex align-items-center gap-2">
                     <FaHeart /> <span>Preferiti  </span>
                         {likedCount > 0 && (
-                            <Badge bg="success" pill>
+                            <Badge bg="success" pill className="fs-6 ms-1">
                                 {likedCount}
                             </Badge>
                         )}

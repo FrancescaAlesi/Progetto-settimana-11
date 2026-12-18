@@ -11,6 +11,7 @@
   top: 0;
   flex-shrink: 0;
   overflow-y: auto;
+  z-index: 1040;
 }
 
 .nav-link-sidebar {
@@ -27,11 +28,7 @@
 }
 
 .main-content {
-  padding-bottom: 90px;
-}
-
-.player-bar {
-  height: 72px;
+  padding-bottom: 100px;
 }
 
 .top-link-item {
@@ -55,3 +52,70 @@
   opacity: 1;
 }
 
+.sort-btn-group .sort-btn {
+  border-color: #6c757d;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+.sort-btn-group .sort-btn.active {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  font-weight: 600;
+}
+
+.not-found-page {
+  min-height: 60vh;
+}
+
+.song-card-cover-wrapper,
+.song-card-title {
+  cursor: pointer;
+}
+
+.song-card-active .song-card-cover-wrapper img {
+  outline: 2px solid #1db954;
+  outline-offset: 2px;
+}
+
+.artist-link {
+  text-decoration: none;
+}
+
+.artist-link:hover {
+  text-decoration: underline;
+  color: #ffffff !important;
+}
+
+.album-header-cover {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+}
+
+.player-bar {
+  height: 84px;
+  left: 230px;
+  right: 0;
+  bottom: 0;
+  z-index: 1030;
+}
+
+.player-play-btn {
+  width: 34px;
+  height: 34px;
+}
+
+.player-progress {
+  height: 5px;
+  cursor: pointer;
+}
+
+.player-volume-slider {
+  max-width: 110px;
+}
+
+@media (max-width: 767.98px) {
+  .player-bar {
+    left: 0;
+  }
+}

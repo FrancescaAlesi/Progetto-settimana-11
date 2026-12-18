@@ -13,6 +13,7 @@ const HOME_SECTIONS = [
 export default function Home() {
     const dispatch = useDispatch();
     const { sections, status, error } = useSelector((state) => state.home);
+    const recentItems = useSelector((state) => state.recent.items);
 
     useEffect(() => {
         HOME_SECTIONS.forEach(({ key, query }) => {
@@ -20,7 +21,7 @@ export default function Home() {
                 dispatch(fetchHomeSection({ sectionKey: key, query }));
             }
         });
-    }, [dispatch]);
+    }, [dispatch, sections]);
 
     return (
         <div>
@@ -34,6 +35,19 @@ export default function Home() {
                 <Alert variant="danger" role="alert">
                     Errore: {error}
                 </Alert>
+            )}
+
+            {recentItems.length > 0 && (
+                <section className="mb-5">
+                    <h2 className="mb-3 fw-bold">Ascoltati di recente</h2>
+                    <Row xs={1} sm={2} md={3} lg={4} className="g-4">
+                        {recentItems.map((song, idx) => (
+                            <Col key={song.id}>
+                                <SongCard song={song} queue={recentItems} index={idx} />
+                            </Col>
+                        ))}
+                    </Row>
+                </section>
             )}
 
             {HOME_SECTIONS.map(({ key, title }) => (
