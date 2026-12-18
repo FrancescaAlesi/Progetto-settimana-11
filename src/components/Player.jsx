@@ -20,6 +20,7 @@ import {
   prevTrack,
   togglePlay,
   toggleRepeat,
+  toggleShuffle,
   setPlaying,
   selectCurrentSong,
 } from "../redux/playerSlice";
@@ -33,9 +34,9 @@ function formatTime(seconds) {
 }
 
 export default function Player() {
+  const { isPlaying, repeat, shuffle } = useSelector((state) => state.player);
   const dispatch = useDispatch();
   const audioRef = useRef(null);
-  const { isPlaying, repeat } = useSelector((state) => state.player);
   const likedContent = useSelector((state) => state.liked.content);
   const currentSong = useSelector(selectCurrentSong);
 
@@ -43,7 +44,6 @@ export default function Player() {
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(0.7);
   const [prevVolume, setPrevVolume] = useState(0.7);
-  const [shuffle, setShuffle] = useState(false);
 
   const isLiked = currentSong
     ? likedContent.some((item) => item.id === currentSong.id)
@@ -150,7 +150,7 @@ export default function Player() {
             <Button
               variant="link"
               className={`p-0 ${shuffle ? "text-success" : "text-white-50"}`}
-              onClick={() => setShuffle((prev) => !prev)}
+             onClick={() => dispatch(toggleShuffle())}
               aria-label="Riproduzione casuale"
             >
               <FaRandom size={14} />

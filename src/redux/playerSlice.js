@@ -5,7 +5,17 @@ const initialState = {
     currentIndex: -1,
     isPlaying: false,
     repeat: false,
+    shuffle: false,
 };
+
+function getRandomIndex(length, excludeIndex) {
+  if (length <= 1) return 0;
+  let next = excludeIndex;
+  while (next === excludeIndex) {
+    next = Math.floor(Math.random() * length);
+  }
+  return next;
+}
 
 const playerSlice = createSlice({
     name: 'player',
@@ -27,7 +37,10 @@ const playerSlice = createSlice({
         },
         nextTrack: (state) => {
             if (state.queue.length === 0) return;
-            if (state.currentIndex < state.queue.length - 1) {
+            if (state.shuffle && state.queue.length > 1) {
+                state.currentIndex = getRandomIndex(state.queue.length, state.currentIndex);
+                state.isPlaying = true;
+            } else if (state.currentIndex < state.queue.length - 1) {
                 state.currentIndex += 1;
                 state.isPlaying = true;
             } else if (state.repeat) {
@@ -39,7 +52,9 @@ const playerSlice = createSlice({
         },
         prevTrack: (state) => {
             if (state.queue.length === 0) return;
-            if (state.currentIndex > 0) {
+            if (state.shuffle && state.queue.length > 1) {
+                state.currentIndex = getRandomIndex(state.queue.length, state.currentIndex);
+            } else if (state.currentIndex > 0) {
                 state.currentIndex -= 1;
             } else if (state.repeat) {
                 state.currentIndex = state.queue.length - 1;
@@ -49,10 +64,13 @@ const playerSlice = createSlice({
         toggleRepeat: (state) => {
             state.repeat = !state.repeat;
         },
+        toggleShuffle: (state) => {
+            tate.shuffle = !state.shuffle;
+        },
     },
 });
 
-export const { playQueue, togglePlay, setPlaying, nextTrack, prevTrack, toggleRepeat,} = playerSlice.actions;
+export const { playQueue, togglePlay, setPlaying, nextTrack, prevTrack, toggleRepeat, toggleShuffle } = playerSlice.actions;
 
 export const selectCurrentSong = (state) =>
     state.player.currentIndex >= 0

@@ -8,6 +8,7 @@ export function loadState() {
     return {
       liked: {
         content: Array.isArray(parsed.liked) ? parsed.liked : [],
+        artists: Array.isArray(parsed.likedArtists) ? parsed.likedArtists : [],
       },
       recent: {
         items: Array.isArray(parsed.recent) ? parsed.recent : [],
@@ -23,6 +24,7 @@ export function saveState(state) {
   try {
     const toSave = {
       liked: state.liked.content,
+      likedArtists: state.liked.artists,
       recent: state.recent.items,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
