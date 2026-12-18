@@ -14,10 +14,7 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-bs-theme', theme);
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch {
-    }
+    localStorage.setItem(THEME_KEY, theme);
   }, [theme]);
 
   const toggleTheme = () => {

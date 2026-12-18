@@ -50,7 +50,6 @@ export default function Sidebar() {
                 </InputGroup>
             </Form>
 
-            {/* <--- SOSTITUITO QUI ---> */}
             <div className="mt-auto pt-4 pb-2">
                 <Dropdown drop="up" className="w-100">
                     <Dropdown.Toggle

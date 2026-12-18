@@ -7,11 +7,11 @@ export function loadState() {
     const parsed = JSON.parse(serialized);
     return {
       liked: {
-        content: Array.isArray(parsed.liked) ? parsed.liked : [],
-        artists: Array.isArray(parsed.likedArtists) ? parsed.likedArtists : [],
+        content: parsed.liked || [],
+        artists: parsed.likedArtists || [],
       },
       recent: {
-        items: Array.isArray(parsed.recent) ? parsed.recent : [],
+        items: parsed.recent || [],
       },
     };
   } catch (err) {
