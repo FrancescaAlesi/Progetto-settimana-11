@@ -1,0 +1,57 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.sidebar-container {
+  width: 230px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.nav-link-sidebar {
+  transition: color 0.15s ease-in-out;
+}
+
+.nav-link-sidebar:hover,
+.nav-link-sidebar.active {
+  color: #ffffff !important;
+}
+
+.nav-link-sidebar.active {
+  font-weight: 600;
+}
+
+.main-content {
+  padding-bottom: 90px;
+}
+
+.player-bar {
+  height: 72px;
+}
+
+.top-link-item {
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  transition: color 0.15s ease-in-out;
+}
+
+.top-link-item:hover {
+  color: #ffffff !important;
+}
+
+.sidebar-logo {
+  width: 130px;
+  height: auto;
+  display: block;
+}
+
+.sidebar-search-input::placeholder {
+  color: #adb5bd;
+  opacity: 1;
+}
+
